@@ -1,0 +1,4 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+cc_library(name = "fixed", srcs = ["fixed.cc"], hdrs = ["fixed.h"], visibility = ["//visibility:public"])
+cc_binary(name = "fixed_demo", srcs = ["main.cc"], deps = [":fixed"])
+cc_test(name = "fixed_test", srcs = ["fixed_test.cc"], deps = [":fixed", "@googletest//:gtest_main"])

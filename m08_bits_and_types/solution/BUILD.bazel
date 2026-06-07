@@ -1,0 +1,12 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+cc_library(
+    name = "regfield",
+    srcs = ["regfield.cc"],
+    hdrs = ["regfield.h"],
+    visibility = ["//visibility:public"],
+)
+cc_test(
+    name = "regfield_test",
+    srcs = ["regfield_test.cc"],
+    deps = [":regfield", "@googletest//:gtest_main"],
+)

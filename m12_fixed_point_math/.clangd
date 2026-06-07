@@ -1,0 +1,2 @@
+CompileFlags:
+  Add: [-I/Users/isaacchan/learn_embedded/m12_fixed_point_math, -std=c++17]

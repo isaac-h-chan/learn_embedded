@@ -1,0 +1,2 @@
+CompileFlags:
+  Add: [-I/Users/isaacchan/learn_embedded/m00_bazel, -std=c++17]

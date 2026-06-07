@@ -1,0 +1,3 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+cc_library(name = "watchdog", hdrs = ["watchdog.h"], visibility = ["//visibility:public"])
+cc_test(name = "watchdog_test", srcs = ["watchdog_test.cc"], deps = [":watchdog", "@googletest//:gtest_main"])

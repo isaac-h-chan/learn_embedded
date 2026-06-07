@@ -1,0 +1,20 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_library(
+    name = "bits",
+    srcs = ["bits.cc"],
+    hdrs = ["bits.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "bits_demo",
+    srcs = ["main.cc"],
+    deps = [":bits"],
+)
+
+cc_test(
+    name = "bits_test",
+    srcs = ["bits_test.cc"],
+    deps = [":bits", "@googletest//:gtest_main"],
+)

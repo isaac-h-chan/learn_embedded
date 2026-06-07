@@ -1,0 +1,3 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+cc_library(name = "sequencer", srcs = ["sequencer.cc"], hdrs = ["sequencer.h"], visibility = ["//visibility:public"])
+cc_test(name = "sequencer_test", srcs = ["sequencer_test.cc"], deps = [":sequencer", "@googletest//:gtest_main"])

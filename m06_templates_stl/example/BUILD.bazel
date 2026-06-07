@@ -1,0 +1,20 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+# Header-only library: templates live in the header, so there are no srcs to compile.
+cc_library(
+    name = "containers",
+    hdrs = ["containers.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "stl_demo",
+    srcs = ["main.cc"],
+    deps = [":containers"],
+)
+
+cc_test(
+    name = "stack_test",
+    srcs = ["stack_test.cc"],
+    deps = [":containers", "@googletest//:gtest_main"],
+)

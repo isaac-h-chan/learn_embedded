@@ -1,0 +1,14 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+cc_library(
+    name = "ptrutil",
+    srcs = ["ptrutil.cc"],
+    hdrs = ["ptrutil.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "ptrutil_test",
+    srcs = ["ptrutil_test.cc"],
+    deps = [":ptrutil", "@googletest//:gtest_main"],
+)

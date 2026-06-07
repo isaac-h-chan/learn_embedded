@@ -1,0 +1,17 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+cc_library(
+    name = "vec2",
+    srcs = ["vec2.cc"],
+    hdrs = ["vec2.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "vec2_test",
+    srcs = ["vec2_test.cc"],
+    deps = [
+        ":vec2",
+        "@googletest//:gtest_main",
+    ],
+)

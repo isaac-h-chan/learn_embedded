@@ -1,0 +1,3 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+cc_library(name = "risky", srcs = ["risky.cc"], hdrs = ["risky.h"], visibility = ["//visibility:public"])
+cc_test(name = "risky_test", srcs = ["risky_test.cc"], deps = [":risky", "@googletest//:gtest_main"])

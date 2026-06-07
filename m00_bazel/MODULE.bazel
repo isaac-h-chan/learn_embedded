@@ -1,0 +1,14 @@
+# MODULE.bazel — the root of this Bazel module (modern "Bzlmod" system, Bazel 7+).
+#
+# This file declares the module's identity and its external dependencies.
+# Think of it like a package.json / pom.xml, but for a Bazel workspace.
+
+module(
+    name = "m00_bazel",
+    version = "0.1.0",
+)
+
+# Pull in rules_cc (the C++ rules) and googletest from the Bazel Central Registry.
+# `bazel_dep` is the Bzlmod way to declare a dependency — Bazel fetches it for you.
+bazel_dep(name = "rules_cc", version = "0.2.17")
+bazel_dep(name = "googletest", version = "1.17.0")

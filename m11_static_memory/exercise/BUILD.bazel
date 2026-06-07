@@ -1,0 +1,7 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+cc_library(name = "packet_pool", hdrs = ["packet_pool.h"], visibility = ["//visibility:public"])
+cc_test(
+    name = "packet_pool_test",
+    srcs = ["packet_pool_test.cc"],
+    deps = [":packet_pool", "@googletest//:gtest_main"],
+)

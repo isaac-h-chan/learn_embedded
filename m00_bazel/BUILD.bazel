@@ -1,0 +1,3 @@
+# Root BUILD.bazel for the m00_bazel module. Empty of targets — the real targets live
+# in subpackages (example/, exercise/, solution/). Its presence makes `//` a valid
+# package root.

@@ -1,0 +1,20 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_library(
+    name = "scoped_resource",
+    srcs = ["scoped_resource.cc"],
+    hdrs = ["scoped_resource.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "raii_demo",
+    srcs = ["main.cc"],
+    deps = [":scoped_resource"],
+)
+
+cc_test(
+    name = "scoped_resource_test",
+    srcs = ["scoped_resource_test.cc"],
+    deps = [":scoped_resource", "@googletest//:gtest_main"],
+)

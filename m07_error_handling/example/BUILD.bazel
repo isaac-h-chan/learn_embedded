@@ -1,0 +1,24 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+# Flight-style library: exception-free. copts applies -fno-exceptions to THIS target only.
+cc_library(
+    name = "commands",
+    srcs = ["commands.cc"],
+    hdrs = ["commands.h"],
+    copts = ["-fno-exceptions"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "errors_demo",
+    srcs = ["main.cc"],
+    copts = ["-fno-exceptions"],
+    deps = [":commands"],
+)
+
+# Test links gtest (which uses exceptions), so we do NOT force -fno-exceptions here.
+cc_test(
+    name = "errors_test",
+    srcs = ["errors_test.cc"],
+    deps = [":commands", "@googletest//:gtest_main"],
+)

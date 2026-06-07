@@ -1,0 +1,14 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+cc_library(
+    name = "file_handle_sim",
+    srcs = ["file_handle_sim.cc"],
+    hdrs = ["file_handle_sim.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "file_handle_sim_test",
+    srcs = ["file_handle_sim_test.cc"],
+    deps = [":file_handle_sim", "@googletest//:gtest_main"],
+)

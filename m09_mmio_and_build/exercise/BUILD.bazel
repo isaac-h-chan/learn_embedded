@@ -1,0 +1,12 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+cc_library(
+    name = "uart",
+    srcs = ["uart.cc"],
+    hdrs = ["uart.h"],
+    visibility = ["//visibility:public"],
+)
+cc_test(
+    name = "uart_test",
+    srcs = ["uart_test.cc"],
+    deps = [":uart", "@googletest//:gtest_main"],
+)

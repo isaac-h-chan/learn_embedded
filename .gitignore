@@ -1,0 +1,6 @@
+# Bazel creates these symlinks in each module dir. Don't commit them.
+bazel-*
+MODULE.bazel.lock
+
+# Claude Code session files
+.claude/

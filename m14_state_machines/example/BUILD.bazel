@@ -1,0 +1,4 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+cc_library(name = "mode_manager", srcs = ["mode_manager.cc"], hdrs = ["mode_manager.h"], visibility = ["//visibility:public"])
+cc_binary(name = "mode_demo", srcs = ["main.cc"], deps = [":mode_manager"])
+cc_test(name = "mode_test", srcs = ["mode_test.cc"], deps = [":mode_manager", "@googletest//:gtest_main"])

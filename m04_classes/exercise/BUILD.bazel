@@ -1,0 +1,14 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+cc_library(
+    name = "owned_array",
+    srcs = ["owned_array.cc"],
+    hdrs = ["owned_array.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "owned_array_test",
+    srcs = ["owned_array_test.cc"],
+    deps = [":owned_array", "@googletest//:gtest_main"],
+)

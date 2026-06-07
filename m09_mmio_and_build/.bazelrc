@@ -1,0 +1,5 @@
+build --cxxopt=-std=c++17
+build --cxxopt=-Wall --cxxopt=-Wextra
+# build --cxxopt=-Werror
+test --test_output=errors
+common --incompatible_autoload_externally=+cc_library,+cc_binary,+cc_test,+cc_proto_library

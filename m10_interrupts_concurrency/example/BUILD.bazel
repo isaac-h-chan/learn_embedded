@@ -1,0 +1,22 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_library(
+    name = "spsc_queue",
+    hdrs = ["spsc_queue.h"],
+    linkopts = ["-lpthread"],   # std::thread on host needs pthreads
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "race_demo",
+    srcs = ["main.cc"],
+    deps = [":spsc_queue"],
+    linkopts = ["-lpthread"],
+)
+
+cc_test(
+    name = "spsc_test",
+    srcs = ["spsc_test.cc"],
+    deps = [":spsc_queue", "@googletest//:gtest_main"],
+    linkopts = ["-lpthread"],
+)

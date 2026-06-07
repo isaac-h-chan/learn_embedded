@@ -1,0 +1,3 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+cc_library(name = "monitor", hdrs = ["monitor.h"], visibility = ["//visibility:public"])
+cc_test(name = "monitor_test", srcs = ["monitor_test.cc"], deps = [":monitor", "@googletest//:gtest_main"])

@@ -1,0 +1,2 @@
+CompileFlags:
+  Add: [-I/Users/isaacchan/learn_embedded/m11_static_memory, -std=c++17]

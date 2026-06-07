@@ -1,0 +1,29 @@
+# BUILD.bazel for the exercise package. INCOMPLETE — finish it (see exercise/README.md).
+
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_library(
+    name = "temperature",
+    srcs = ["temperature.cc"],
+	hdrs = ["temperature.h"],
+    # TODO: add the `hdrs` field listing the public header.
+    visibility = ["//visibility:public"],
+)
+
+# TODO: declare a cc_binary named "tempmon".
+#   - srcs = ["tempmon.cc"]
+#   - deps = [":temperature"]
+cc_binary(
+	name = "tempmon",
+	srcs = ["tempmon.cc"],
+	deps = [":temperature"],
+)
+
+# TODO: declare a cc_test named "temperature_test".
+#   - srcs = ["temperature_test.cc"]
+#   - deps = [":temperature", "@googletest//:gtest_main"]
+cc_test(
+	name = "temperature_test",
+	srcs = ["temperature_test.cc"],
+	deps = [":temperature", "@googletest//:gtest_main"],
+)

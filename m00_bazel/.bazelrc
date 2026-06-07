@@ -1,0 +1,20 @@
+# .bazelrc — flags applied to every bazel command in this module.
+
+# Use C++17. FSW codebases are often pinned to a specific standard (C++14/17 common;
+# C++20 increasingly). We'll use 17 across this suite.
+build --cxxopt=-std=c++17
+
+# Treat warnings seriously. On flight software you typically build with -Werror so a
+# warning fails the build. We enable warnings here but don't make them fatal yet, so
+# early lessons stay friendly. (Try uncommenting -Werror once you're comfortable.)
+build --cxxopt=-Wall --cxxopt=-Wextra
+# build --cxxopt=-Werror
+
+# Show full test output when a test fails — you want to see WHY.
+test --test_output=errors
+
+# Bazel 9 removed the implicit auto-loading of native C++ rules (cc_library etc).
+# Some dependency BUILD files (e.g. older googletest) still rely on it. This flag
+# re-enables auto-loading so those deps build. Your OWN BUILD files still use explicit
+# load() statements (good practice) — this only rescues third-party ones.
+common --incompatible_autoload_externally=+cc_library,+cc_binary,+cc_test,+cc_proto_library

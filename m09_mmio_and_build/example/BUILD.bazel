@@ -1,0 +1,20 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_library(
+    name = "gpio",
+    srcs = ["gpio.cc"],
+    hdrs = ["gpio.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "gpio_demo",
+    srcs = ["main.cc"],
+    deps = [":gpio"],
+)
+
+cc_test(
+    name = "gpio_test",
+    srcs = ["gpio_test.cc"],
+    deps = [":gpio", "@googletest//:gtest_main"],
+)

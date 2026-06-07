@@ -1,0 +1,4 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+cc_library(name = "scheduler", hdrs = ["scheduler.h"], visibility = ["//visibility:public"])
+cc_binary(name = "scheduler_demo", srcs = ["main.cc"], deps = [":scheduler"])
+cc_test(name = "scheduler_test", srcs = ["scheduler_test.cc"], deps = [":scheduler", "@googletest//:gtest_main"])

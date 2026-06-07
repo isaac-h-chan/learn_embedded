@@ -1,0 +1,31 @@
+# BUILD.bazel — defines the targets in the `example` package.
+# This file makes the `example/` directory a Bazel "package".
+
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+# A reusable library. Compiled once; linked into whatever depends on it.
+cc_library(
+    name = "math",
+    srcs = ["math.cc"],   # implementation (private)
+    hdrs = ["math.h"],    # public interface — dependents may #include this
+    # `visibility` controls who may depend on this target. Default is private to this
+    # package. We make it public so other packages (and your exercises) could use it.
+    visibility = ["//visibility:public"],
+)
+
+# An executable. `bazel run //example:hello`.
+cc_binary(
+    name = "hello",
+    srcs = ["hello.cc"],
+    deps = [":math"],     # `:math` = the math target in THIS package
+)
+
+# A test. `bazel test //example:math_test`.
+cc_test(
+    name = "math_test",
+    srcs = ["math_test.cc"],
+    deps = [
+        ":math",
+        "@googletest//:gtest_main",  # `@` = an EXTERNAL module (from MODULE.bazel)
+    ],
+)

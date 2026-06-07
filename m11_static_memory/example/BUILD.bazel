@@ -1,0 +1,12 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+cc_library(
+    name = "pool",
+    hdrs = ["pool.h"],
+    visibility = ["//visibility:public"],
+)
+cc_binary(name = "pool_demo", srcs = ["main.cc"], deps = [":pool"])
+cc_test(
+    name = "pool_test",
+    srcs = ["pool_test.cc"],
+    deps = [":pool", "@googletest//:gtest_main"],
+)

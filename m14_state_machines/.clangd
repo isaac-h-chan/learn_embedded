@@ -1,0 +1,2 @@
+CompileFlags:
+  Add: [-I/Users/isaacchan/learn_embedded/m14_state_machines, -std=c++17]

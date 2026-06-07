@@ -1,0 +1,25 @@
+# BUILD.bazel — reference solution (complete).
+
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_library(
+    name = "temperature",
+    srcs = ["temperature.cc"],
+    hdrs = ["temperature.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "tempmon",
+    srcs = ["tempmon.cc"],
+    deps = [":temperature"],
+)
+
+cc_test(
+    name = "temperature_test",
+    srcs = ["temperature_test.cc"],
+    deps = [
+        ":temperature",
+        "@googletest//:gtest_main",
+    ],
+)

@@ -1,0 +1,20 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_library(
+    name = "sensor",
+    srcs = ["sensor.cc"],
+    hdrs = ["sensor.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "smartptr_demo",
+    srcs = ["main.cc"],
+    deps = [":sensor"],
+)
+
+cc_test(
+    name = "registry_test",
+    srcs = ["registry_test.cc"],
+    deps = [":sensor", "@googletest//:gtest_main"],
+)

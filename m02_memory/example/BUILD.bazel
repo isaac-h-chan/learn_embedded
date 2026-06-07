@@ -1,0 +1,19 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_binary(
+    name = "memory_demo",
+    srcs = ["memory_demo.cc"],
+)
+
+cc_library(
+    name = "swap",
+    srcs = ["swap.cc"],
+    hdrs = ["swap.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "swap_test",
+    srcs = ["swap_test.cc"],
+    deps = [":swap", "@googletest//:gtest_main"],
+)
